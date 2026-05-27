@@ -1,0 +1,26 @@
+[project]
+name = "pc2grid"
+version = "0.1.0"
+description = "Post-process point clouds into aligned PCDs and ROS1 occupancy maps."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "open3d",
+  "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+pc2grid = "pc2grid.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
